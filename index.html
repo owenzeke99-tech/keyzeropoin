@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZeroPoint Key System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    background:#050505;
+    color:#fff;
+}
+
+/* BACKGROUND */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-10;
+    background:
+        radial-gradient(circle at 15% 15%,#292929 0%,transparent 30%),
+        radial-gradient(circle at 85% 85%,#202020 0%,transparent 35%),
+        #050505;
+}
+
+.grid{
+    position:absolute;
+    inset:-150px;
+    opacity:.12;
+    background-image:
+        linear-gradient(#fff 1px,transparent 1px),
+        linear-gradient(90deg,#fff 1px,transparent 1px);
+    background-size:55px 55px;
+    transform:perspective(500px) rotateX(60deg) scale(1.5);
+    animation:gridMove 12s linear infinite;
+}
+
+@keyframes gridMove{
+    from{
+        transform:
+        perspective(500px)
+        rotateX(60deg)
+        scale(1.5)
+        translateY(0);
+    }
+
+    to{
+        transform:
+        perspective(500px)
+        rotateX(60deg)
+        scale(1.5)
+        translateY(55px);
+    }
+}
+
+.glow{
+    position:absolute;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    filter:blur(110px);
+    background:#fff;
+    opacity:.08;
+    animation:glowMove 9s ease-in-out infinite alternate;
+}
+
+.glow.one{
+    left:-220px;
+    top:-220px;
+}
+
+.glow.two{
+    right:-220px;
+    bottom:-220px;
+    animation-delay:3s;
+}
+
+@keyframes glowMove{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.35) translate(30px,-20px);
+    }
+}
+
+
+/* PARTICLES */
+
+.particles span{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:#fff;
+    border-radius:50%;
+    opacity:.25;
+    animation:particleMove linear infinite;
+}
+
+.particles span:nth-child(1){
+    left:7%;
+    top:25%;
+    animation-duration:8s;
+}
+
+.particles span:nth-child(2){
+    left:18%;
+    top:70%;
+    animation-duration:11s;
+}
+
+.particles span:nth-child(3){
+    left:31%;
+    top:15%;
+    animation-duration:7s;
+}
+
+.particles span:nth-child(4){
+    left:45%;
+    top:82%;
+    animation-duration:12s;
+}
+
+.particles span:nth-child(5){
+    left:62%;
+    top:20%;
+    animation-duration:9s;
+}
+
+.particles span:nth-child(6){
+    left:76%;
+    top:65%;
+    animation-duration:8s;
+}
+
+.particles span:nth-child(7){
+    left:90%;
+    top:18%;
+    animation-duration:13s;
+}
+
+.particles span:nth-child(8){
+    left:88%;
+    top:88%;
+    animation-duration:10s;
+}
+
+@keyframes particleMove{
+    0%{
+        transform:translateY(60px) scale(.5);
+        opacity:0;
+    }
+
+    50%{
+        opacity:.65;
+    }
+
+    100%{
+        transform:translateY(-130px) scale(1.5);
+        opacity:0;
+    }
+}
+
+
+/* CARD */
+
+.card{
+    position:relative;
+    width:92%;
+    max-width:450px;
+    padding:44px 30px 32px;
+    text-align:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35,35,35,.9),
+            rgba(7,7,7,.96)
+        );
+
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:30px;
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.8),
+        0 0 70px rgba(255,255,255,.04),
+        inset 0 1px 0 rgba(255,255,255,.08);
+
+    backdrop-filter:blur(25px);
+
+    animation:cardEnter 1s cubic-bezier(.2,.8,.2,1);
+    transition:transform .15s ease-out;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,.3),
+            transparent,
+            rgba(255,255,255,.15),
+            transparent
+        );
+
+    background-size:300% 300%;
+    animation:borderAnimation 6s linear infinite;
+
+    pointer-events:none;
+    opacity:.6;
+}
+
+@keyframes borderAnimation{
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+@keyframes cardEnter{
+    from{
+        opacity:0;
+        transform:translateY(60px) scale(.9);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+
+/* =========================
+   BALANCED Z LOGO
+========================= */
+
+.logo-container{
+    width:112px;
+    height:112px;
+    margin:0 auto 23px;
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* Outer rotating ring */
+
+.logo-ring{
+    position:absolute;
+    inset:0;
+
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,.18);
+
+    box-shadow:
+        0 0 25px rgba(255,255,255,.08),
+        inset 0 0 25px rgba(255,255,255,.05);
+
+    animation:ringRotate 9s linear infinite;
+}
+
+.logo-ring::before{
+    content:"";
+    position:absolute;
+
+    width:8px;
+    height:8px;
+
+    top:-4px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    border-radius:50%;
+    background:#fff;
+
+    box-shadow:
+        0 0 8px #fff,
+        0 0 20px #fff;
+}
+
+@keyframes ringRotate{
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+/* Main logo */
+
+.logo{
+    position:relative;
+
+    width:88px;
+    height:88px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #353535,
+            #090909
+        );
+
+    border:1px solid rgba(255,255,255,.2);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.75),
+        inset 0 1px 0 rgba(255,255,255,.18);
+
+    overflow:hidden;
+
+    animation:logoFloat 4s ease-in-out infinite;
+}
+
+.logo::before{
+    content:"";
+
+    position:absolute;
+
+    width:160%;
+    height:25%;
+
+    left:-180%;
+    top:35%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.35),
+            transparent
+        );
+
+    transform:rotate(-45deg);
+
+    animation:logoShine 3.5s ease-in-out infinite;
+}
+
+.logo::after{
+    content:"";
+
+    position:absolute;
+    inset:5px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    pointer-events:none;
+}
+
+
+/* PERFECTLY CENTERED Z */
+
+.logo-letter{
+    position:relative;
+    z-index:2;
+
+    display:block;
+
+    font-size:56px;
+    line-height:1;
+
+    font-weight:900;
+
+    /* No italic = more balanced */
+    font-style:normal;
+
+    letter-spacing:0;
+
+    transform:translateY(-1px);
+
+    color:#fff;
+
+    text-shadow:
+        0 0 8px rgba(255,255,255,.35),
+        0 0 25px rgba(255,255,255,.12);
+}
+
+@keyframes logoFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-5px);
+    }
+}
+
+@keyframes logoShine{
+    0%{
+        left:-180%;
+    }
+
+    45%,100%{
+        left:180%;
+    }
+}
+
+
+/* TITLE */
+
+h1{
+    font-size:30px;
+    font-weight:850;
+    letter-spacing:1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fff,
+            #aaa,
+            #fff
+        );
+
+    background-size:200%;
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:titleAnimation 4s linear infinite;
+}
+
+@keyframes titleAnimation{
+    to{
+        background-position:200% center;
+    }
+}
+
+.subtitle{
+    margin-top:8px;
+    margin-bottom:30px;
+
+    color:#777;
+    font-size:13px;
+    letter-spacing:.2px;
+}
+
+
+/* KEY BOX */
+
+.key-box{
+    position:relative;
+
+    min-height:64px;
+
+    display:flex;
+    align-items:center;
+
+    padding:15px 50px 15px 18px;
+
+    background:rgba(0,0,0,.55);
+
+    border:1px solid #292929;
+    border-radius:16px;
+
+    text-align:left;
+
+    transition:.3s;
+}
+
+.key-box:hover{
+    border-color:#555;
+
+    box-shadow:
+        0 0 25px rgba(255,255,255,.06);
+
+    transform:translateY(-2px);
+}
+
+.key-box::before{
+    content:"";
+
+    position:absolute;
+    left:0;
+    top:15%;
+
+    width:3px;
+    height:70%;
+
+    border-radius:10px;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,.8);
+}
+
+#keyText{
+    color:#ddd;
+    font-size:12px;
+    line-height:19px;
+
+    word-break:break-all;
+}
+
+
+/* COPY ICON */
+
+.copy-icon{
+    position:absolute;
+
+    right:13px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:36px;
+    height:36px;
+
+    border:1px solid #333;
+    border-radius:10px;
+
+    background:#181818;
+    color:#fff;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.copy-icon:hover{
+    background:#303030;
+
+    transform:
+        translateY(-50%)
+        scale(1.1);
+
+    box-shadow:
+        0 0 20px rgba(255,255,255,.12);
+}
+
+
+/* MAIN BUTTON */
+
+.copy-btn{
+    position:relative;
+
+    width:100%;
+    height:56px;
+
+    margin-top:15px;
+
+    border:0;
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff,
+            #aaa
+        );
+
+    color:#080808;
+
+    font-size:15px;
+    font-weight:900;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    transition:.3s;
+}
+
+.copy-btn::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-120%;
+
+    width:70%;
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.8),
+            transparent
+        );
+
+    transform:skewX(-25deg);
+
+    animation:buttonShine 3s infinite;
+}
+
+@keyframes buttonShine{
+    0%{
+        left:-120%;
+    }
+
+    45%,100%{
+        left:150%;
+    }
+}
+
+.copy-btn:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 12px 35px rgba(255,255,255,.16);
+}
+
+.copy-btn:active{
+    transform:scale(.97);
+}
+
+
+/* STATUS */
+
+#status{
+    height:20px;
+
+    margin-top:14px;
+
+    color:#888;
+
+    font-size:12px;
+}
+
+.success{
+    color:#fff !important;
+
+    animation:successAnimation .35s ease;
+}
+
+@keyframes successAnimation{
+    from{
+        opacity:0;
+        transform:scale(.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+
+/* FOOTER */
+
+.footer{
+    margin-top:25px;
+
+    color:#4d4d4d;
+
+    font-size:10px;
+
+    letter-spacing:1px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+    .card{
+        width:91%;
+        padding:38px 21px 28px;
+    }
+
+    .logo-container{
+        width:105px;
+        height:105px;
+    }
+
+    .logo{
+        width:83px;
+        height:83px;
+    }
+
+    .logo-letter{
+        font-size:53px;
+    }
+
+    h1{
+        font-size:27px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="background">
+
+    <div class="grid"></div>
+
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+
+    <div class="particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <!-- LOGO -->
+
+    <div class="logo-container">
+
+        <div class="logo-ring"></div>
+
+        <div class="logo">
+            <span class="logo-letter">Z</span>
+        </div>
+
+    </div>
+
+
+    <!-- TITLE -->
+
+    <h1>ZeroPoint</h1>
+
+    <div class="subtitle">
+        Your access key is ready
+    </div>
+
+
+    <!-- KEY -->
+
+    <div class="key-box">
+
+        <div id="keyText">
+            ZeroPointUnitedChevkYejeksksnksowowkebesj
+        </div>
+
+        <button
+            class="copy-icon"
+            onclick="copyKey()"
+            title="Copy Key">
+            ⧉
+        </button>
+
+    </div>
+
+
+    <!-- COPY BUTTON -->
+
+    <button
+        class="copy-btn"
+        onclick="copyKey()">
+
+        COPY KEY
+
+    </button>
+
+
+    <div id="status"></div>
+
+
+    <div class="footer">
+        © 2026 ZEROPOINT • KEY SYSTEM
+    </div>
+
+</div>
+
+
+<script>
+
+/* YOUR KEY */
+
+const KEY =
+"ZeroPointUnitedChevkYejeksksnksowowkebesj";
+
+
+/* COPY */
+
+function copyKey(){
+
+    if(navigator.clipboard){
+
+        navigator.clipboard.writeText(KEY)
+        .then(showSuccess)
+        .catch(fallbackCopy);
+
+    }else{
+
+        fallbackCopy();
+
+    }
+}
+
+
+/* FALLBACK COPY */
+
+function fallbackCopy(){
+
+    const textarea =
+        document.createElement("textarea");
+
+    textarea.value = KEY;
+
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+
+    document.body.appendChild(textarea);
+
+    textarea.focus();
+    textarea.select();
+
+    try{
+
+        document.execCommand("copy");
+
+        showSuccess();
+
+    }catch(error){
+
+        showError();
+
+    }
+
+    textarea.remove();
+}
+
+
+/* SUCCESS */
+
+function showSuccess(){
+
+    const status =
+        document.getElementById("status");
+
+    status.textContent =
+        "✓ Key copied successfully";
+
+    status.classList.add("success");
+
+    setTimeout(()=>{
+
+        status.textContent = "";
+
+        status.classList.remove("success");
+
+    },2200);
+}
+
+
+/* ERROR */
+
+function showError(){
+
+    document.getElementById("status")
+        .textContent =
+        "Unable to copy the key.";
+}
+
+
+/* CARD MOUSE EFFECT */
+
+const card =
+document.querySelector(".card");
+
+document.addEventListener("mousemove",(event)=>{
+
+    const x =
+        (window.innerWidth / 2 - event.clientX) / 90;
+
+    const y =
+        (window.innerHeight / 2 - event.clientY) / 90;
+
+    card.style.transform =
+        `perspective(1000px)
+         rotateY(${x}deg)
+         rotateX(${y}deg)`;
+
+});
+
+
+document.addEventListener("mouseleave",()=>{
+
+    card.style.transform =
+        "perspective(1000px) rotateY(0deg) rotateX(0deg)";
+
+});
+
+</script>
+
+</body>
+</html>
